@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day, Annie 💜</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #5a0f8c, #f4c2c2);
+    overflow-x: hidden;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+}
+
+/* Bursting GATHONIII!!! */
+#burstText {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    font-weight: bold;
+    color: #ff4c4c;
+    text-shadow: 2px 2px 10px #fff, 0 0 20px #ffb6d9;
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: burst 1.5s forwards;
+}
+@keyframes burst {
+    0% { opacity: 0; transform: scale(0.5) rotate(-15deg);}
+    50% { opacity: 1; transform: scale(1.3) rotate(10deg);}
+    80% { transform: scale(0.9) rotate(-5deg);}
+    100% { opacity: 1; transform: scale(1) rotate(0deg);}
+}
+
+/* Popups */
+.popup, .window {
+    display: none;
+    background: rgba(0,0,0,0.7);
+    margin: 30px auto;
+    padding: 25px;
+    width: 85%;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff4c4c;
+    font-size: 1.1em;
+    line-height: 1.6em;
+    color: #fff;
+    animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Buttons */
+.button {
+    padding: 12px 25px;
+    margin: 10px;
+    background: linear-gradient(45deg, #ff4c4c, #ffb6d9);
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.button:hover { 
+    transform: scale(1.08); 
+    box-shadow: 0 5px 15px rgba(255,76,76,0.6);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    cursor: pointer;
+}
+@keyframes float {
+    0% { transform: translateY(0);}
+    100% { transform: translateY(-900px);}
+}
+
+/* Flying kisses */
+.kiss {
+    position: absolute;
+    font-size: 2em;
+    animation: kissFloat 4s ease forwards;
+}
+@keyframes kissFloat {
+    0% { transform: translateY(0); opacity:1;}
+    100% { transform: translateY(-200px); opacity:0;}
+}
+
+/* Dance popup */
+#dancePopUp {
+    display:none;
+    font-size:3em;
+    margin-top:20px;
+    animation: danceMove 1s infinite alternate;
+}
+@keyframes danceMove {
+    0% { transform: translateY(0) rotate(0deg);}
+    100% { transform: translateY(-10px) rotate(10deg);}
+}
+
+/* Confetti */
+.confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    opacity: 0.9;
+}
+
+/* Footer */
+footer {
+    text-align:center;
+    margin-top:40px;
+    padding:15px;
+    font-size:0.9em;
+    color:#eee;
+    background:rgba(0,0,0,0.4);
+    border-top: 2px solid #ff4c4c;
+    border-radius: 5px 5px 0 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BURST TEXT -->
+<div id="burstText">GATHONIII!!!</div>
+
+<!-- Silly Boy Button -->
+<div style="text-align:center; margin-top:20px;">
+    <button class="button" onclick="showNewMessage()">Click here if you miss Silly Boy 💜</button>
+    <div id="newMessageBox" class="popup">
+        <p>
+            Hey Annie 💜, just a small reminder that I’m always proud of you.
+            Study smart, dance happily, and keep shining at Chogoria Girls ✨📚. Btw najua sieti shule inakunice saaaana but,,, Jikaze tu coz nothing comes off too easy in the life.
+   Ama unaona aje according to your experience??
+        </p>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts Container -->
+<div id="heartsContainer"></div>
+
+<!-- School Question -->
+<div id="schoolPopup" class="popup">
+    <p>Do you love your school, <strong>Chogoria Girls Senior School</strong>? 💜📚</p>
+    <button class="button" disabled>Yes 💜</button>
+    <button class="button" onclick="showSchoolMotivation()">No 😅</button>
+</div>
+
+<!-- School Motivation -->
+<div id="schoolMotivation" class="popup"></div>
+
+<!-- Love Paragraphs -->
+<div id="love1" class="popup"></div>
+<div id="love2" class="popup"></div>
+<div id="love3" class="popup"></div>
+
+<!-- Dance Button -->
+<div style="margin-top:20px;">
+    <button class="button" onclick="showDance()">Tap to see my dance for you 💃</button>
+    <div id="dancePopUp">💃💜✨</div>
+</div>
+
+<!-- Golden Rule -->
+<div style="text-align:center; margin-top:25px;">
+    <button class="button" onclick="showGoldenRule()">THE GOLDEN RULE 👑</button>
+</div>
+<div id="goldenRuleBox" class="popup">
+    <h2>THE GOLDEN RULE 👑</h2>
+    <p>
+        No pressure, no rushing — just genuine care. Focus on your studies, your dreams, and your happiness first. 
+        I’ll always support you quietly from afar. Your success, your health, and your peace of mind matter more than anything else.
+         Love should never feel like a burden to you, especially while you are still in school.
+        I’ll always support you quietly, proudly, and patiently from a distance.
+        Your success, your health, and your peace of mind will always matter more to me than anything else.
+        Just grow, learn, dance, and become the best version of yourself — I’ll still be here, cheering for you.
+And I hate to tell you this but am really fighting great battles on this end coz now that i have you  I had to create boundaries btwn me and others.
+So sasa wanaanza kusema that niko na maringo coz I have a 2010 Babe.
+But I dont care anything about shit , as long as I have you. Sasa nataka tufanye hivi: I promised to stay loving you alone. Now I want
+you to promise the same. That means if <strong> unaona kama in a certain time Hii relationship haitawork I really beg you to say it early coz kama tutaachana any day </strong>
+be sure I will feel very depressed and so stressed. But am not stressing you and giving you pressure. No. Am just saying ili nikuwe prepared of anything.
+But HEY i dont see us separated in any way. Just know you have my word that I will never do any shit with anyone. Maybe a hug for my Besties but anything else.. <strong>ISSA NO</strong>
+    </p>
+</div>
+
+<!-- Footer -->
+<footer>
+    © <span id="year"></span> Heward (Lastborn Kama Wewe) | Created on 
+    <span id="creationDate"></span> at 
+    <span id="creationTime"></span>
+</footer>
+
+<script>
+// Start music on first tap (mobile-friendly)
+document.addEventListener("click", function startMusic() {
+    document.getElementById("bgMusic").play().catch(()=>{});
+    document.removeEventListener("click", startMusic);
+});
+
+// Floating hearts
+const heartsContainer = document.getElementById('heartsContainer');
+for(let i=0;i<25;i++){
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.top=(window.innerHeight+Math.random()*500)+'px';
+    heart.innerHTML='💜';
+    heart.onclick = createKiss;
+    heartsContainer.appendChild(heart);
+}
+
+// Flying kisses
+function createKiss(){
+    const kiss = document.createElement('div');
+    kiss.className='kiss';
+    kiss.style.left=Math.random()*window.innerWidth+'px';
+    kiss.style.top=(window.innerHeight-50)+'px';
+    kiss.innerText='😘';
+    document.body.appendChild(kiss);
+    setTimeout(()=>{ kiss.remove(); },4000);
+}
+
+// School motivation text
+function showSchoolMotivation(){
+    const schoolDiv = document.getElementById('schoolMotivation');
+    schoolDiv.innerHTML = `
+    Annie 💜, right now focus on your studies at Chogoria Girls Senior School 📚. 
+    Read well, succeed, and be proud of yourself. 
+    Jikaze my dear. We are always waiting for you to bring exemplary.
+    WE BELIEVE IN YOU PRINCESS!! JUST KNOW YOU CAN DO IT!!
+    Don’t let love distract you; I’ll still be here quietly cheering for you 💜✨
+    <br><br>
+    <button class="button" onclick="showLove1()">Continue 💌</button>`;
+    schoolDiv.style.display='block';
+}
+
+// Love paragraphs
+function showLove1(){
+    const div = document.getElementById('love1');
+    div.innerHTML = `
+    I just want you to know that every time I think about you, I feel proud of the person you are becoming.<br>
+Your dedication to school, your focus on learning, and the way you push yourself to grow amaze me.<br>
+Even when life gets challenging, you face it with courage and determination, and that inspires me every day.<br>
+I promise to always support you quietly from the sidelines, cheering for your successes, celebrating your achievements, and respecting your pace in everything you do.<br>
+You are amazing, and I hope you never forget that.
+
+    <button class="button" onclick="showLove2()">Next ➡️</button>`;
+    div.style.display='block';
+}
+
+function showLove2(){
+    const div = document.getElementById('love2');
+    div.innerHTML = `
+   I hope you always realize how valuable your efforts are, not just to me, but to yourself.<br>
+The way you approach your studies with focus and enthusiasm shows your maturity and commitment to becoming the best version of yourself.<br>
+I don’t want anything to pull your attention away from your dreams, and I’ll never pressure you in any way — I just want you to excel, learn, and enjoy the journey of growing smarter and stronger every day.<br>
+Every time you achieve something, big or small, I feel proud of you.<br>
+Even if we are apart, I am always here, silently supporting you, believing in you, and celebrating your dedication to your future.<br>
+You are truly exceptional, and I hope you always see that in yourself.
+
+    <br><br>
+    <button class="button" onclick="showLove3()">Next ➡️</button>`;
+    div.style.display='block';
+}
+
+function showLove3(){
+    const div = document.getElementById('love3');
+    div.innerHTML = `
+    Your studies and the knowledge you’re gaining are shaping the incredible person you’re destined to become, and I admire that more than words can express.<br>
+Every assignment you complete, every exam you prepare for, and every small step you take toward your dreams is a testament to your hard work and discipline.<br>
+I want you to focus on your goals without distraction, knowing that I’ll always be here valuing and respecting your time.<br>
+Seeing you grow academically is more rewarding to me than anything else because it shows your dedication, intelligence, and self-respect.<br>
+Keep pushing yourself, keep aiming high, and remember that I’m silently cheering you on in every moment.
+
+    <br><br>
+    <button class="button" onclick="showConfetti()">Finish 💖</button>`;
+    div.style.display='block';
+}
+
+// Dance popup
+function showDance(){
+    const danceDiv = document.getElementById('dancePopUp');
+    danceDiv.style.display='block';
+    setTimeout(()=>{ danceDiv.style.display='none'; },5000);
+}
+
+// Confetti
+function showConfetti(){
+    for(let i=0;i<120;i++){
+        const confetti = document.createElement('div');
+        confetti.className='confetti-piece';
+        confetti.style.left=Math.random()*window.innerWidth+'px';
+        confetti.style.top='0px';
+        confetti.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(confetti);
+
+        let fall = setInterval(()=>{
+            let top = parseInt(confetti.style.top);
+            confetti.style.top = (top+5)+'px';
+            if(top>window.innerHeight){
+                confetti.remove();
+                clearInterval(fall);
+            }
+        },20);
+    }
+}
+
+// Show Golden Rule
+function showGoldenRule(){
+    const box = document.getElementById("goldenRuleBox");
+    if(box.style.display === "none"){
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+}
+
+// Silly Boy message
+function showNewMessage(){
+    const box = document.getElementById("newMessageBox");
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+// Footer date/time
+const creation = new Date("2026-02-16T23:00:00");
+document.getElementById("year").textContent = creation.getFullYear();
+document.getElementById("creationDate").textContent = creation.toDateString();
+document.getElementById("creationTime").textContent = creation.toLocaleTimeString();
+
+// Show school popup on load
+window.onload = function(){
+    document.getElementById('schoolPopup').style.display='block';
+};
+</script>
+</body>
+</html>
